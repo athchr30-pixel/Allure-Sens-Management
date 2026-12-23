@@ -1,0 +1,9 @@
+name = "allure-sens-management"
+compatibility_date = "2026-12-23"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "allure-sens-db"
+database_id = "REMPLACER_PAR_ID_D1"
+migrations_dir = "migrations"
