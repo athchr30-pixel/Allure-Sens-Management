@@ -1,0 +1,31 @@
+name: Extract application ZIP
+
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-zip.yml"
+      - ".extract-app-trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project files
+        run: |
+          unzip -o "allure-sens-cloudflare (1).zip" -d /tmp/allure
+          cp -R /tmp/allure/allure-sens/. .
+          rm -f ".extract-app-trigger"
+      - name: Commit extracted application
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitignore README.md index.html wrangler.toml functions migrations
+          if ! git diff --cached --quiet; then
+            git commit -m "Add Allure & Sens application source"
+            git push
+          fi
