@@ -27,5 +27,6 @@ jobs:
           git add .gitignore README.md index.html wrangler.toml functions migrations
           if ! git diff --cached --quiet; then
             git commit -m "Add Allure & Sens application source"
-            git push
+            git pull --rebase origin main
+          git push
           fi
